@@ -4,6 +4,6 @@ When the scheduler tries to schedule one pod, it first locates feasible nodes by
 
 The preemption is only invoked when no feasible node can be found; it only affect one node, preempting some pods with lower priority on that node. Being reactive and confining in such a small scope makes sense for regular pod scheduling. However, under some circumstance, we may need another mechanism that is much more aggressive.
 
-Recently it comes to the attention the scheduling of workloads in huge number: user issues a batch request of pods, anticipating the scheduler to schedule them as soon as possible. When the schedulable resources are insufficient for all the batch pods, it is more efficient to preempt more pods on more nodes to reclaim adequately for all the pods instead of the one at hand, instead of preempting on nodes one by one.
+Recently it comes to the attention the scheduling of workloads in huge number: user issues a batch request of pods, anticipating the scheduler to schedule them as soon as possible. When the schedulable resources are insufficient for all the batch pods, it is more efficient to preempt more pods on more nodes to reclaim adequately for all the pods, instead of preempting on nodes one by one.
 
 I would like to call this "batch preemption".
