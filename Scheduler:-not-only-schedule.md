@@ -6,4 +6,4 @@ The preemption is only invoked when no feasible node can be found; it only affec
 
 Recently it comes to the attention the scheduling of workloads in huge number: user issues a batch request of pods, anticipating the scheduler to schedule them as soon as possible. When the schedulable resources are insufficient for all the batch pods, it is more efficient to preempt more pods on more nodes to reclaim adequately for all the pods, instead of preempting on nodes one by one.
 
-I would like to call this "batch preemption".
+This kind of "batch preemption", is not totally new; [volcano scheduler preempt](https://github.com/volcano-sh/volcano/blob/f203e26c357cebdacfe528a2269aeafb6655e418/pkg/scheduler/actions/preempt/preempt.go#L238) preempts tasks(the unit of volcano scheduling) until enough is reclaimed. 
