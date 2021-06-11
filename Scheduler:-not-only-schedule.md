@@ -6,4 +6,4 @@ The preemption is only invoked on needed basis if no feasible node can be found;
 
 Recently it comes to the attention the scheduling of workloads in huge number: user issues a batch request of pods, anticipating the scheduler to schedule them as soon as possible. When the schedulable resources are insufficient, it is more efficient to preempt more pods on more nodes  to reclaim adequately for all the pods instead of the one at hand.
 
-I would like to call this as "batch preemption".  
+I would like to call this "batch preemption".  
