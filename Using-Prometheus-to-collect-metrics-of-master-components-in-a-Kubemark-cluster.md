@@ -50,3 +50,10 @@ nohup ./prometheus --config.file="path/to/prometheus-config.yaml" --web.listen-a
 For K8S 1.20+, insecure-port parameter has been removed. We need to figure out other ways to access API server metrics.
 
 // TODO
+
+controller manager expose metrics via https mode at 10257 port by default, which would break the previous prometheus setting. see
+https://octetz.com/docs/2018/2018-12-05-securing-controller-and-scheduler/ to understand the problem in more detail.
+
+// TODO
+
+scheduler does expose 10251 in http mode; however it has metrics name conflicting with those of API server; so only one source is able to exist in the setting :(
