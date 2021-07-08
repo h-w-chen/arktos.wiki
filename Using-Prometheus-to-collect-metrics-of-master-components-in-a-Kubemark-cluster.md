@@ -4,7 +4,7 @@ Recently we are investigating K8S performance, which heavily relies on careful c
 
 Kubernetes master components, namely etcd, API server, controller manager, and scheduler, have built-i ability to able to expose metrics endpoints; however, it still needs a upper-level system to collect and manage these exposed metrics. Prometheus is the de facto package to fulfill such upper-level functionalities. This blog explains what should be added to the kubemark script set that enables the minimum prometheus service.
 
-* Enabling API server insecure port
+* Enabling API server insecure port (not applicable to k8s 1.20+)
 This is convenience - prometheus is able to scrap via https, but it is much easier to collect via http. ENABLE_APISERVER_INSECURE_PORT is the env var in kubemark script, setting true would make it listening on 8080 port in http mode, besides the https mode. We need to ensure it an effective env var at kubemark master in cluster/gce/util.sh:
 ```
 function build-linux-kube-env {
@@ -45,3 +45,8 @@ scrape_configs:
 ```bash
 nohup ./prometheus --config.file="path/to/prometheus-config.yaml" --web.listen-address=":9090" --web.enable-admin-api > prometheus.log 2>&1 &
 ```
+
+
+For K8S 1.20+, insecure-port parameter has been removed. We need to figure out other ways to access API server metrics.
+
+// TODO
