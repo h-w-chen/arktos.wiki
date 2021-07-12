@@ -49,5 +49,28 @@ nohup ./prometheus --config.file="path/to/prometheus-config.yaml" --web.listen-a
 
 For K8S 1.20+, insecure-port parameter has been removed. We need to figure out other ways to access API server metrics. Also, the controller manager expose metrics via https mode at 10257 port by default, which would break the previous prometheus setting. see
 https://octetz.com/docs/2018/2018-12-05-securing-controller-and-scheduler/ to understand the problem in more detail.
+* scraping using https mode by Authrization header (given the bearer token of local-admin cluster role)
+```yaml
+global:
+  scrape_interval: 10s
+scrape_configs:
+- job_name: collect-etcd
+  static_configs:
+  - targets: ['127.0.0.1:2382']
+- job_name: collect-k8s-api
+  scheme: https
+  bearer_token: 'RhHk7SXvDgfcnNFt1liR1BBd5RnGsGD9'
+  tls_config:
+    insecure_skip_verify: true
+  static_configs:
+  - targets: ['127.0.0.1:443']
+- job_name: collect-k8s-controllers
+  scheme: https
+  bearer_token: 'RhHk7SXvDgfcnNFt1liR1BBd5RnGsGD9'
+  tls_config:
+    insecure_skip_verify: true
+  static_configs:
+    - targets: ['127.0.0.1:10257']
+```
 
 
