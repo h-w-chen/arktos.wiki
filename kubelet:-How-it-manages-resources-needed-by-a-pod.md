@@ -10,11 +10,11 @@ kubelet iterates pod spec to get out all configmap/secret names. their namespace
 
 Ultimately, these resources are provided from API server, of course. There are 3 approaches for kubelet to get them: simple Get, via TTL-based cache, via watch-based store. It is not for sure which one is the best; the default approach is watch-based store, indicating in regular cases watch-based store is probably the one you should choose.
 
-* Simple Get approach
+### Simple Get approach
 
 trivial - whenever kubelet needs a resource for the pod being started, it issue GET command to retrieve the resource from API server. Simple, but inefficient when the same resources are frequently fetched.
 
-* Watch-based store
+### Watch-based store
 
 Its core lies in the list/watch-based object store.
 
@@ -24,7 +24,7 @@ The store of each resource, is actually a map object, containing only one resour
 
 As the list/watch op only happens when a new resource is needed, kubelet may have a bit latency to get the resource for the first time.
 
-* TTL-based cache store
+### TTL+get-based cache store
 
 Its core lies in the TTL-based store, with get op to refresh. The default TTL is 1 minute; each node can customize TTL value repected by the kubelet cache store. 
 
