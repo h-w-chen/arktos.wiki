@@ -2,11 +2,11 @@ When kubelet attempts to start a pod, it has to have configmap/secret resources 
 
 This post is based on Arktos 0.7 code (roughly K8S 1.15-1.18).
 
-## To identify resources a pod depends on
+## What are the resources a pod depends on?
 
 kubelet iterates pod spec to get out all configmap/secret names. their namespace and tenant share the same as the pod.
 
-## To get these resources
+## How are the resources be managed?
 
 Ultimately, these resources are provided from API server, of course. There are 3 approaches for kubelet to get them: simple Get, via TTL-based cache, via watch-based store. It is not for sure which one is the best; the default approach is watch-based store, indicating in regular cases watch-based store is probably the one you should choose.
 
@@ -29,3 +29,11 @@ As the list/watch op only happens when a new resource is needed, kubelet may hav
 Its core lies in the TTL-based store, with get op to refresh. The default TTL is 1 minute; each node can customize TTL value repected by the kubelet cache store. 
 
 On getting the resource from the store, if the cached resource has expired out of TTL, it will attempt to fetch from the source API server. 
+
+## A bit insight: Object Store Manager
+
+The resources are managed in object store - be it the watch-based, or TTL+get-based. Regardless of the store type, there is a manager object to unify serving pod for the resource requests. In code, its struct is named cacheBasedManager, in a sense that store is sort of cache.
+
+On RegisterPod call, it delegates to the underlying store about all its depending resources, by calling store's AddReference method. For the first time a resource is delegated, object store will take whatever proper to start to fetch the resource - this is internal of specific store.
+
+On UnregisterPod call, it calls store's DeleteReference method against all its depending resource, to let the store to handle those resources properly, e.g. stop the watch go-routine for the individual resource in watch-based store.
