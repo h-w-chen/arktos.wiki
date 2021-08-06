@@ -1,4 +1,4 @@
-clientset, in a nutshell, is the client to access various resources on API server.
+clientset, in a nutshell, is the client to access various resources on API server. Without full understanding of them, lister/watcher(informer) is impossible to comprehend.
 
 # Type Definitions
 ## kubernetes.clientset
@@ -48,9 +48,17 @@ Interface to access API in REST fashion, including Get/Post/Put/Delete/Patch met
 Using http protocol (content type could be json or protobuf/grpc) to implement CRUD + List/Watch ops, with a http.Client object.
 
 ## clientset of CRD
-//todo
+CRD also has GV, hence
 
-# How to get hold of it?
+* GV-Interface
+
+For each resource, has R-Getter() returning R-Interface
+
+* GV-Client
+
+very similar to built-in GV-Client, but working with CRD-typed Resource.
+
+# How to get hold of these clients?
 the critical part is restclient.Config
 ```go
 type Config struct {
@@ -103,3 +111,6 @@ If client is inside of a running pod, it can uses credential (token file, and ro
     ...
     kubeconfig, err = rest.InClusterConfig()
 ```
+
+## How are these client packages generated?
+// TODO
