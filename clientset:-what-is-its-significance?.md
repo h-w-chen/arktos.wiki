@@ -113,4 +113,24 @@ If client is inside of a running pod, it can uses credential (token file, and ro
 ```
 
 ## How are these client packages generated?
+* built-in clients & clientset
+```bash
+./hack/update-codegen.sh
+```
+which eventually call below comand to have kubernetes.clientset generated
+```
+_output/bin/client-gen --output-base vendor \
+       --output-package=k8s.io/client-go \
+       --clientset-name=kubernetes \
+       --input-base=k8s.io/kubernetes/vendor/k8s.io/api \
+       --input=core/v1,admissionregistration/v1,admissionregistration/v1beta1,apps/v1,apps/v1beta1,apps/v1beta2,auditregistration/v1alpha1, \
+authentication/v1,authentication/v1beta1,authorization/v1,authorization/v1beta1,autoscaling/v1,autoscaling/v2beta1, \
+autoscaling/v2beta2,batch/v1,batch/v1beta1,batch/v2alpha1,certificates/v1beta1,coordination/v1beta1,coordination/v1,  \
+extensions/v1beta1,events/v1beta1,networking/v1,networking/v1beta1,node/v1alpha1,node/v1beta1,policy/v1beta1,rbac/v1,  \
+rbac/v1beta1,rbac/v1alpha1,scheduling/v1alpha1,scheduling/v1beta1,scheduling/v1,settings/v1alpha1,storage/v1beta1,storage/v1,storage/v1alpha1 \
+       --go-header-file /home/howell/work/arktos/hack/boilerplate/boilerplate.generatego.txt
+```
+
+
+* CRD go client & clientset
 // TODO
