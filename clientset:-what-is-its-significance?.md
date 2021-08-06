@@ -13,16 +13,38 @@ CoreV1() corev1.CoreV1Interface
 ```
 gets back the methods (GCRUDLWP) of the core v1 resources, and update with the status sub resource, plus the method that returns the generic rest.Interface, see REST types section.
 
-* Struct clientSet
+* Struct Clientset
+concrete type of kubernetes.Interface.
 
-## REST types
+## REST generic types
 package: client-go/rest/
 
 * rest.Interface
-interface to access API in REST fashion, including Get/Post/Put/Delete/Patch methods, plus getters of ratelimiter and the GV to serve.
 
-* RESTClient
-Using http protocol to implement CRUD + List/Watch ops.
+Interface to access API in REST fashion, including Get/Post/Put/Delete/Patch methods, plus getters of ratelimiter and the GV to serve. Any GV-scoped client is based on this generic REST interface. 
+
+* rest.RESTClient
+
+Using http protocol (content type could be json or protobuf/grpc) to implement CRUD + List/Watch ops, with a http.Client object.
+
+## GV-scoped types
+There are interface and concrete struct accessing GV-scope resources for each GV. If you only work within a specific GV, GV-scope types suffice, instead of the broader kubernetes.Interface or kubernetes.Clientset.
+
+* GV-Interface
+
+* GV-Client
+
+typical definition is like
+```go
+// CoreV1Client is used to interact with features provided by the  group.
+type CoreV1Client struct {
+	restClients []rest.Interface
+	configs     *rest.Config
+	mux         sync.RWMutex
+}
+```
+
+Every GV-Client has a similar run() method, which watches for the rest.Config update (e.g. adding or removing KubeConfig entries), and change its configs member to reflect this update.
 
 ## clientset of CRD
 //todo
