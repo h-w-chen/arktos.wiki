@@ -1,6 +1,6 @@
 clientset, in a nutshell, is the client to access various resources on API server.
 
-# type definitions
+# Type Definitions
 ## kubernetes.clientset
 
 This is the built-in for resources defined in the in-tree kubernetes code base.
@@ -14,6 +14,7 @@ CoreV1() corev1.CoreV1Interface
 gets back the methods (GCRUDLWP) of the core v1 resources, and update with the status sub resource, plus the method that returns the generic rest.Interface, see REST types section.
 
 * Struct Clientset
+
 concrete type of kubernetes.Interface.
 
 ## GV-scoped types
