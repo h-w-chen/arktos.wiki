@@ -134,4 +134,4 @@ rbac/v1beta1,rbac/v1alpha1,scheduling/v1alpha1,scheduling/v1beta1,scheduling/v1,
 
 * CRD go client & clientset
 
-// TODO
+as a general practice, ```CODEGEN_PKG=./vendor/k8s.io/code-generator vendor/k8s.io/code-generator/hack/update-codegen.sh```
