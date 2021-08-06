@@ -1,5 +1,25 @@
-# Shared Informer
 package; k8s.io/cliient-go/tools/cache
+
+Informer, is the key to understand K8S controller framework. The purpose of informer, is to have a notification hookup mechanism for resources on API server, with the help of local cache store.
+
+Each informer, no matter what its type is, has a companion ResourceEventHandler, which is triggered to handle CUD events of the resources.
+
+```
+type ResourceEventHandler interface {
+	OnAdd(obj interface{})
+	OnUpdate(oldObj, newObj interface{})
+	OnDelete(obj interface{})
+}
+```
+
+# (Vanilla) Informer
+It works for one controller to handle one kind of resources. It generally composes of a local cache store, plus a controller.
+
+The local cache store could has indexing ability, which speeds up store filter.
+
+
+# Shared Informer
+It works more efficient when a type of resource are handled by more than one controllers.
 
 SharedInformer provides eventually consistent linkage fo its client to the authoritive state of a given collection of objects.
 
