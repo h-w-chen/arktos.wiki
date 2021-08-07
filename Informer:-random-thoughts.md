@@ -1,4 +1,4 @@
-package; k8s.io/cliient-go/tools/cache
+package: k8s.io/cliient-go/tools/cache
 
 Informer, is the key to understand K8S controller framework. The purpose of informer, is to have a notification hookup mechanism for resources on API server, with the help of local cache store.
 
@@ -15,6 +15,8 @@ type ResourceEventHandler interface {
 # (Vanilla) Informer
 It works for one controller to handle one kind of resources. Actually, there is no such informer object, but a local store plus a controller, combined as concept of informer.
 
+* Interface 
+
 The controller continues populating/updating the store using lw, while also provides event notifications.
 ```
 type Controller interface {
@@ -24,7 +26,7 @@ type Controller interface {
 	LastSyncResourceVersion() string
 }
 ```
-
+* struct
 controller struct has Config field, which is the core component, containing settings for a controller:
 ```
 type Config struct {
@@ -37,6 +39,8 @@ type Config struct {
     RetryOnError
 }
 ```
+
+controller.Run(...) shall be run in go-routine, continues until being signaled to stop (via stopCh).
 
 # Shared Informer
 It works more efficient when a type of resource are handled by more than one controllers.
