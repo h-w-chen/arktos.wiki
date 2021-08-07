@@ -13,10 +13,30 @@ type ResourceEventHandler interface {
 ```
 
 # (Vanilla) Informer
-It works for one controller to handle one kind of resources. It generally composes of a local cache store, plus a controller.
+It works for one controller to handle one kind of resources. Actually, there is no such informer object, but a local store plus a controller, combined as concept of informer.
 
-The local cache store could has indexing ability, which speeds up store filter.
+The controller continues populating/updating the store using lw, while also provides event notifications.
+```
+type Controller interface {
+	Run(stopCh <-chan struct{})
+	RunWithReset(stopCh <-chan struct{}, filterBounds []filterBound)
+	HasSynced() bool
+	LastSyncResourceVersion() string
+}
+```
 
+controller struct has Config field, which is the core component, containing settings for a controller:
+```
+type Config struct {
+    Queue
+    ListWatcher                  // lw object list/watch objects
+    Process ProcessFunc
+    ObjectType runtime.Object    // the type of your objects
+    FullResyncPeriod
+    ShouldResync
+    RetryOnError
+}
+```
 
 # Shared Informer
 It works more efficient when a type of resource are handled by more than one controllers.
