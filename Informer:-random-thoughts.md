@@ -43,9 +43,11 @@ type Config struct {
 controller.Run(...) shall be run in go-routine, continues until being signaled to stop (via stopCh).
 
 # Shared Informer
-It works more efficient when a type of resource are handled by more than one controllers. However, as there probably are multiple controllers being interested in the notification, each controller is better to use a dedicated work queue to track them (the real processing is typically happening in background go-routine). In order to ensure informer can be shared, you need to use informer factory to get an informer.
+It works more efficient when a type of resource are handled by more than one controllers. However, as there probably are multiple controllers being interested in the notification, each controller is better to use a dedicated work queue to track them (the real processing is typically happening in background go-routine). 
 
-SharedInformer provides eventually consistent linkage for its client to the authoritive state of a given collection of objects.
+In order to ensure informer can be shared, you need to use informer factory to get an informer. The sharedInformerFactory looks the existing ones for the resource type; if found, use the existing one; otherwise, create a new informer (see InformerFor method body). 
+
+SharedInformer provides eventually consistent linkage for its client to the authoritative state of a given collection of objects.
 
 An object is identified by {GV, kind, ns, name}. The objects can be filtered by ns/label/field selector. These objects is kept in local cache, exposed by Store(). The cached store has a key for each object, in ns/name or name form.
 
