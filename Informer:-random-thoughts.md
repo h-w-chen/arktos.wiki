@@ -32,7 +32,7 @@ controller struct has Config field, which is the core component, containing sett
 type Config struct {
     Queue
     ListWatcher                  // lw object list/watch objects
-    Process ProcessFunc
+    Process ProcessFunc          // hookup point of the Event Handler
     ObjectType runtime.Object    // the type of your objects
     FullResyncPeriod
     ShouldResync
