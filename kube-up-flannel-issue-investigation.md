@@ -18,5 +18,11 @@ KUBE_GCE_NODE_PROJECT=workload-controller-manager
 KUBE_GCE_NODE_IMAGE=arktos-ubuntu-20
 PROXY_IMAGE=arktos-ubuntu-20
 
+// the smaller scaled one
+export KUBEMARK_NUM_NODES=0 NUM_NODES=0 
+export MASTER_DISK_SIZE=50GB MASTER_ROOT_DISK_SIZE=50GB MASTER_SIZE=n1-highmem-4
+export NODE_DISK_SIZE=50GB NODE_SIZE=n1-highmem-4
+
+
 ./cluster/kube-up.sh
 ```
