@@ -34,5 +34,10 @@ after the cluster is up,
 
 may need to
 ```
+GOLANG_VERSION=${GOLANG_VERSION:-"1.13.9"}
+wget https://dl.google.com/go/go${GOLANG_VERSION}.linux-amd64.tar.gz -P /tmp
+sudo tar -C /usr/local -xzf /tmp/go${GOLANG_VERSION}.linux-amd64.tar.gz
+export PATH=$PATH:/usr/local/go/bin
+
 sudo iptables -t nat -A OUTPUT -p tcp -d 10.0.0.1 --dport 443 -j DNAT --to-destination <api-server-ip>:443
 ```
