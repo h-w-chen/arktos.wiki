@@ -31,3 +31,8 @@ after the cluster is up,
 ./cluster/kubectl.sh taint nodes --all node-role.kubernetes.io/master-
 ./cluster/kubectl.sh uncordon <master-node>
 ```
+
+may need to
+```
+sudo iptables -t nat -A OUTPUT -p tcp -d 10.0.0.1 --dport 443 -j DNAT --to-destination <api-server-ip>:443
+```
