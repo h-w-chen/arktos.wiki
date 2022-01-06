@@ -25,3 +25,9 @@ export NODE_DISK_SIZE=50GB NODE_SIZE=n1-highmem-4
 
 ./cluster/kube-up.sh
 ```
+
+after the cluster is up,
+```
+./cluster/kubectl.sh taint nodes --all node-role.kubernetes.io/master-
+./cluster/kubectl.sh uncordon <master-node>
+```
