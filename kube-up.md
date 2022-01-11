@@ -26,6 +26,9 @@ export KUBEMARK_NUM_NODES=0 NUM_NODES=0
 export MASTER_DISK_SIZE=50GB MASTER_ROOT_DISK_SIZE=50GB MASTER_SIZE=n1-highmem-4
 export NODE_DISK_SIZE=50GB NODE_SIZE=n1-highmem-4
 
+## cni ??
+export NETWORK_PROVIDER=cni NETWORK_POLICY_PROVIDER=bridge
+
 ./cluster/kube-up.sh
 ```
 
