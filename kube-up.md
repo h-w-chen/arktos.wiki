@@ -36,6 +36,7 @@ after the cluster is up,
 ```
 ./cluster/kubectl.sh taint nodes --all node-role.kubernetes.io/master-
 ./cluster/kubectl.sh uncordon <master-node>
+kubectl taint nodes --all node.kubernetes.io/network-unavailable-
 ```
 
 may need to
