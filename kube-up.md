@@ -30,6 +30,9 @@ export NODE_DISK_SIZE=50GB NODE_SIZE=n1-highmem-4
 export NETWORK_PROVIDER=cni NETWORK_POLICY_PROVIDER=bridge
 
 ./cluster/kube-up.sh
+
+# or, in one go
+NETWORK_POLICY_PROVIDER=bridge NETWORK_PROVIDER=cni ./cluster/kube-up.sh 2>&1 | tee /tmp/kkk1+1.log
 ```
 
 after the cluster is up,
