@@ -33,6 +33,7 @@ export NETWORK_PROVIDER=cni NETWORK_POLICY_PROVIDER=bridge
 
 # or, in one go
 NETWORK_POLICY_PROVIDER=bridge NETWORK_PROVIDER=cni ./cluster/kube-up.sh 2>&1 | tee /tmp/kkk1+1.log
+NETWORK_PROVIDER=mizar ./cluster/kube-up.sh 2>&1 | tee /tmp/mmm2+2x2.log 
 ```
 
 after the cluster is up,
